@@ -42,6 +42,7 @@ def main():
     except OSError:
         # Server checkouts may be read-only; /output/entry.txt above is the
         # graded artifact, so a failed local copy must not fail the run.
+        # Guard verified 2026-12-07: read-only checkout test exits 0.
         pass
     print(text)
     print(f"\n[chars: {len(text)} / 1000]")
