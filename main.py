@@ -10,17 +10,17 @@ scene by scene to the Milo example story.
 
 import os
 
-FORMULA = """THE LOCKED-CHARACTER FORMULA: repeatable AI animation in 3 locks.
+FORMULA = """THE LOCKED-CHARACTER FORMULA - repeatable AI animation in 3 locks.
 
-1. CHARACTER LOCK. Fixed sheet: "Milo, small orange tabby, big green eyes, blue knitted scarf." One ref image, reused in every scene. Seed 42, always. Prompt template: "[STYLE] [SHOT]. [SHEET]. [ACTION]. [LIGHT]. Seed 42, ref milo_ref.png."
+1. CHARACTER LOCK. Character sheet (one paragraph, never changed): "Milo, small orange tabby, big green eyes, blue knitted scarf, round face, short tail." Reference image: generate once, reuse as image-to-video reference in every scene. Seed: fixed seed 42 on every generation; never randomize. Prompt template: "[STYLE] [SHOT]. [CHARACTER SHEET]. [ACTION]. [LIGHT]. Seed 42, ref milo_ref.png."
 
-2. SOUND LOCK. One voice per character: Milo = warm tenor meow (milo_v1), cloned once, reused. Bed: rain loop -18 dB + piano 60 bpm, same stem every scene; only SFX change.
+2. SOUND LOCK. One voice per character: Milo = warm tenor meow, voice ID milo_v1, cloned once, reused everywhere. Sound bed: soft rain loop at -18 dB + gentle piano 60 bpm. Same music stem in all scenes; only the SFX change.
 
-3. QUALITY LOCK. 9:16, 720x1280, 24 fps, Pixar-style 3D, soft warm light, slow push-in, motion 5/10, CFG 7, 24 steps. 3 takes/scene; keep the take matching the sheet.
+3. QUALITY LOCK. 9:16, 720x1280, 24 fps, Pixar-style 3D, soft warm light, slow push-in 0.5x, motion strength 5/10, CFG 7, 24 steps. Render 3 takes per scene; keep the one that matches the sheet.
 
-WORKFLOW: sheet > ref > voice clone > scene prompts > 3 takes > lock check (eyes, scarf, seed) > edit > export.
+WORKFLOW: sheet -> ref image -> voice clone -> scene prompts (same template) -> 3 takes -> lock check (eyes, scarf, seed) -> edit -> export.
 
-MILO: S1 rain walk, lantern unlit. S2 lantern glows gold, rain turns to sparkles, piano swells. S3 friends share the light under one umbrella. Carry-over: same sheet, seed, ref, voices, style line in every prompt."""
+MILO EXAMPLE. S1: rain walk, lantern unlit, rain SFX. S2: lantern glows gold, rain turns to sparkles, piano swells. S3: friends under one umbrella, shared light, all voices kept. Carry-over: same sheet, seed 42, ref image, voice IDs and style line in every prompt."""
 
 MAX_CHARS = 1000
 
